@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <interface name="DccBuddy" label="DCC Buddy for Houdini" icon="MISC_python">
+    <script><![CDATA[
+panel = None
+
+
+def onCreateInterface():
+    from houdini_assistant import create_panel
+
+    global panel
+    if panel is None or panel.assistant is None:
+        panel = create_panel()
+    return panel
+
+
+def onActivateInterface():
+    if panel is not None and panel.assistant is not None:
+        panel.assistant.host_shown()
+
+
+def onDestroyInterface():
+    global panel
+    if panel is not None:
+        old_panel, panel = panel, None
+        old_panel.dispose()
+]]></script>
+    <includeInToolbarMenu menu_position="300" create_separator="false"/>
+  </interface>
+</pythonPanelDocument>

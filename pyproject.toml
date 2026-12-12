@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "houdini-assistant"
+version = "0.1.0"
+description = "DCC Buddy Python Panel and floating window for Houdini"
+readme = "README.md"
+requires-python = ">=3.7"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["dcc-assistant-host==0.1.0", "auroraview-houdini==0.0.0.dev1"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["houdini_assistant"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+houdini_assistant = ["houdini/python_panels/DccAssistant.pypanel"]
+
+[tool.ruff]
+target-version = "py37"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
