@@ -12,10 +12,9 @@ in ordinary Python and batch Houdini. It opens no window and starts no service.
 - The two direct dependencies are `dcc-assistant-host==0.1.0` with its
   verified offline web assets and the
   [try-auroraview Houdini adapter](https://github.com/try-auroraview/auroraview-houdini)
-  `auroraview-houdini==0.0.0.dev1`. This adapter is a local candidate built
-  from the checkout with `get_houdini_main_window()`. The older `dev0` wheel
-  lacks the owner accessor.
-- The offline runtime uses `auroraview==0.5.11` and `QtPy==2.4.3`. For Python
+  `auroraview-houdini==0.1.1` supplies `get_houdini_main_window()` and
+  registers the host and dispatcher when the panel is created.
+- The offline runtime uses `auroraview==0.5.24` and `QtPy==2.4.3`. For Python
   3.8 or later include `packaging==26.2`. For Python 3.7 include
   `packaging==23.2` and `typing-extensions==4.7.1`.
 - For a connected conversation, register `dcc-mcp-houdini` in **this Houdini
@@ -33,7 +32,7 @@ interpreter matching Houdini to install everything into a new dedicated
 directory.
 
 ```sh
-python -m pip install --no-index --find-links ./wheelhouse --target ./dcc-buddy/python houdini-assistant==0.1.0 auroraview==0.5.11 QtPy==2.4.3
+python -m pip install --no-index --find-links ./wheelhouse --target ./dcc-buddy/python houdini-assistant==0.1.0 auroraview==0.5.24 QtPy==2.4.3
 ```
 
 The installer should preserve this layout under the chosen installation root.

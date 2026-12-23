@@ -217,7 +217,10 @@ class HostTests(unittest.TestCase):
 
     def assert_session_binding(self, session, identity):
         # Inspect the outgoing contract without opening a socket or reading user settings.
-        snapshot = dict(agent=None, sessions=[], sessionId=None, messages=[], runs=[])
+        snapshot = dict(
+            agent={"id": "dcc-assistant", "name": "DCC Buddy"},
+            sessions=[], sessionId=None, messages=[], runs=[],
+        )
         with patch.object(desktop, "desktop_endpoint", return_value=12345), patch(
             "http.client.HTTPConnection"
         ) as connection:
@@ -227,7 +230,11 @@ class HostTests(unittest.TestCase):
                 json.dumps(dict(version=1, ok=True, data=data)).encode()
                 for data in ({"grant": "a" * 64}, snapshot, {})
             ]
-            self.assertEqual(session.call({"type": "read"})["instanceId"], identity)
+            view = session.call({"type": "read"})
+            self.assertEqual(view["instanceId"], identity)
+            self.assertEqual(view["agent"], snapshot["agent"])
+            self.assertFalse(view["canSend"])
+            self.assertNotIn("grant", view)
             session.close()
             requests = connection.return_value.request.call_args_list
         envelopes = [json.loads(request[0][2]) for request in requests]
